@@ -63,6 +63,7 @@
     "anywhereInArmenia": "Anywhere in Armenia",
     "ctaTitle": "Haven't found the right service yet?",
     "ctaSubtitle": "Share your needs with us.",
+    "ctaDisclaimer": "The purpose of the platform is to provide information about the services available to people displaced from Nagorno-Karabakh. The website does not provide financial or humanitarian assistance.",
     "reportNeed": "Report a need",
     "joinNetwork": {
       "badge": "For organizations",
@@ -689,6 +690,8 @@
       "delete": "Delete need report",
       "description": "Track status, assignment, and incoming needs across the admin workspace.",
       "viewMap": "View map",
+      "downloadCsv": "Download CSV",
+      "downloadError": "Could not download the CSV. Please try again.",
       "notFound": "Need report not found",
       "breadcrumbMap": "Map",
       "fallbackTitle": "Need {id}",

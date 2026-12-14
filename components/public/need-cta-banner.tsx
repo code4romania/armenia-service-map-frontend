@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 
 export function NeedCtaBanner({
   title = "Haven't found the right service yet?",
@@ -9,6 +10,7 @@ export function NeedCtaBanner({
   subtitle?: string;
   buttonLabel?: string;
 }) {
+  const t = useTranslations('home');
   return (
     <section className="mx-auto max-w-7xl px-6 pb-20">
       <div className="rounded-3xl bg-gradient-to-r from-[#155dfc] to-[#4f39f6] px-8 py-14 text-center shadow-2xl md:px-12 md:py-16">
@@ -20,6 +22,7 @@ export function NeedCtaBanner({
         >
           {buttonLabel}
         </Link>
+        <p className="mx-auto mt-8 max-w-3xl text-sm text-[#dbeafe] md:text-base">{t('ctaDisclaimer')}</p>
       </div>
     </section>
   );

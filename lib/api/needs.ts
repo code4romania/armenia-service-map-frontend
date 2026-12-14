@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiClient } from './client';
+import { apiClient, apiDownload } from './client';
 import type {
   PaginatedResponse,
   PaginationParams,
@@ -29,6 +29,19 @@ function buildQuery(params: object) {
 }
 
 // Admin
+export async function downloadNeedsCsv(filters: Omit<NeedFilters, 'page' | 'perPage'>): Promise<void> {
+  const { blob, filename } = await apiDownload(`/admin/needs/export${buildQuery(filters)}`);
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename ?? 'needs.csv';
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  // Revoking synchronously can abort the download in Safari / older Firefox.
+  setTimeout(() => URL.revokeObjectURL(url), 1_000);
+}
+
 export function useAdminNeeds(params: NeedFilters = {}) {
   return useQuery({
     queryKey: ['admin', 'needs', params],
