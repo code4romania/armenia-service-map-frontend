@@ -9,7 +9,8 @@ import { Pagination } from '@/components/admin/pagination';
 import { AdminPageHeader, AdminPanel, AdminToolbar } from '@/components/admin/admin-surface';
 import { Badge } from '@/components/ui/badge';
 import { TableSearchInput, TableSelect } from '@/components/ui/table-controls';
-import { useAdminNeeds } from '@/lib/api/needs';
+import { downloadNeedsCsv, useAdminNeeds } from '@/lib/api/needs';
+import { publishToast } from '@/lib/toast-bus';
 import { formatStatusLabel, NEED_STATUS_LABEL_KEYS } from '@/lib/formatting/status-label';
 import type { NeedReport } from '@/types/api';
 import { TableLoadingSkeleton } from '@/components/shared/loading-skeletons';
@@ -33,6 +34,7 @@ export default function AdminNeedsPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [sorting, setSorting] = useState<SortingState>([{ id: 'createdAt', desc: true }]);
+  const [exporting, setExporting] = useState(false);
 
   const sortBy = sorting[0]?.id;
   const sortOrder = sorting[0]?.desc ? 'desc' : 'asc';
@@ -98,6 +100,18 @@ export default function AdminNeedsPage() {
     },
   ];
 
+  async function handleDownload() {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      await downloadNeedsCsv({ search: search || undefined, status: statusFilter || undefined });
+    } catch {
+      publishToast({ type: 'error', message: t('downloadError') });
+    } finally {
+      setExporting(false);
+    }
+  }
+
   return (
     <div>
       <AdminPageHeader>
@@ -105,7 +119,17 @@ export default function AdminNeedsPage() {
           <h1 className="text-3xl font-semibold tracking-tight text-[#111827]">{t('title')}</h1>
           <p className="mt-1 text-sm text-[#6b7280]">{t('description')}</p>
         </div>
-        <button onClick={() => router.push('/admin/needs/map')} className="admin-link-button self-start">{t('viewMap')}</button>
+        <div className="flex flex-wrap gap-2 self-start">
+          <button
+            type="button"
+            onClick={() => void handleDownload()}
+            disabled={exporting}
+            className="rounded-xl bg-[#E8922D] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#d4801f] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {t('downloadCsv')}
+          </button>
+          <button onClick={() => router.push('/admin/needs/map')} className="admin-link-button">{t('viewMap')}</button>
+        </div>
       </AdminPageHeader>
 
       <AdminPanel className="mt-6 overflow-hidden">
