@@ -328,7 +328,10 @@
       "needReportsLegend": "Need reports",
       "servicesTrend": "Services created over time",
       "servicesTrendSubtitle": "12-month trend of newly added services.",
-      "servicesLegend": "Services"
+      "servicesLegend": "Services",
+      "deliveredToNgosPct": "Delivered to NGOs %",
+      "openedByNgosPct": "Opened by NGOs %",
+      "viewReport": "View report"
     },
     "common": {
       "allRegions": "All regions",
@@ -381,7 +384,8 @@
       "needsAndQueries": "Needs & Queries",
       "configurations": "Configurations",
       "navAriaLabel": "Admin navigation",
-      "feedback": "Feedback"
+      "feedback": "Feedback",
+      "reports": "Reporting"
     },
     "topbar": {
       "notifications": "Notifications",
@@ -421,7 +425,8 @@
       "taxonomy": "Taxonomy",
       "account": "My account",
       "deletedUsers": "Deleted users",
-      "feedback": "Feedback"
+      "feedback": "Feedback",
+      "reports": "Reporting"
     },
     "taxonomy": {
       "title": "Nomenclature",
@@ -791,6 +796,48 @@
       "heatmapCorner": "Topic \\ Region",
       "noSearches": "No searches yet.",
       "noZeroResults": "No zero-result queries."
+    },
+    "reports": {
+      "title": "Reporting",
+      "subtitle": "Project indicator 2.2.1 — functionality of the needs map: requests received, delivered to NGOs and opened by them, plus technical errors and uptime. Reported until October 2027.",
+      "period": "Period",
+      "thisMonth": "This month",
+      "last3Months": "Last 3 months",
+      "thisYear": "This year",
+      "allTime": "All time",
+      "custom": "Custom range",
+      "from": "From",
+      "to": "To",
+      "periodRange": "Showing {from} – {to}",
+      "downloadCsv": "Download CSV",
+      "downloadError": "Could not download the CSV. Please try again.",
+      "loadError": "Could not load the indicators. Please try again later.",
+      "noData": "No requests in this period.",
+      "requestsReceived": "Requests received",
+      "deliveredToNgos": "Delivered to NGOs",
+      "openedByNgos": "Opened by NGOs",
+      "medianTimeToOpen": "Median time to first open",
+      "shareOfReceived": "{share} of received",
+      "shareOfDelivered": "{share} of delivered",
+      "viewedActed": "viewed {viewed} · acted on {acted}",
+      "hours": "{hours} h",
+      "monthlyTitle": "Monthly breakdown",
+      "monthlySubtitle": "Requests received, delivered to NGOs and opened by them, per month.",
+      "month": "Month",
+      "received": "Received",
+      "delivered": "Delivered",
+      "opened": "Opened",
+      "deliveredPct": "Delivered %",
+      "openedPct": "Opened %",
+      "monitoringTitle": "Technical errors & uptime",
+      "monitoringSubtitle": "Availability of the platform and errors recorded during the period.",
+      "monitoringNotConnected": "Monitoring data isn't connected yet. Uptime and error counts will appear here once monitoring is configured.",
+      "uptime": "Uptime",
+      "noUptimeData": "no data",
+      "errors": "Errors",
+      "serverErrors": "Server errors",
+      "frontendErrors": "Frontend errors",
+      "openSentry": "Open Sentry"
     }
   },
   "needs": {
