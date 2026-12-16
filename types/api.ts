@@ -410,3 +410,48 @@ export interface FeedbackFilters {
   found?: FeedbackFound;
   fromKarabakh?: FeedbackKarabakh;
 }
+
+// Project indicator 2.2.1 (needs map functionality) reporting
+export interface IndicatorsPeriodParams {
+  /** YYYY-MM-DD, inclusive. Omit for the backend default (first report date). */
+  from?: string;
+  /** YYYY-MM-DD, inclusive. Omit for the backend default (today). */
+  to?: string;
+}
+
+export interface IndicatorsMonthlyRow {
+  /** YYYY-MM */
+  month: string;
+  total: number;
+  assigned: number;
+  opened: number;
+}
+
+export interface IndicatorsUptimeMonitor {
+  name: string;
+  url: string;
+  /** 0..1, null when the monitor has no data for the period. */
+  uptimeShare: number | null;
+}
+
+export interface IndicatorsMonitoring {
+  uptime: IndicatorsUptimeMonitor[];
+  errors: { server: number; frontend: number };
+  sentryUrl: string;
+}
+
+export interface IndicatorsResponse {
+  period: { from: string; to: string };
+  requests: { total: number; monthly: IndicatorsMonthlyRow[] };
+  /** share = assigned / total (0..1) */
+  assigned: { count: number; share: number };
+  /** share = opened / assigned (0..1) */
+  opened: {
+    count: number;
+    share: number;
+    viewed: number;
+    withAction: number;
+    medianHoursToFirstOpen: number | null;
+  };
+  monitoring: IndicatorsMonitoring | null;
+}

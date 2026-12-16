@@ -14,6 +14,8 @@ import { Line } from 'react-chartjs-2';
 import { ArrowRightOnRectangleIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
 import { useOverviewStats, useDashboardTrends } from '@/lib/api/analytics';
+import { useIndicators } from '@/lib/api/indicators';
+import { formatShare } from '@/lib/formatting/share';
 import { useAuth } from '@/lib/auth/auth-context';
 import { DashboardLoadingSkeleton } from '@/components/shared/loading-skeletons';
 
@@ -25,6 +27,8 @@ export default function AdminDashboardPage() {
   const { user, logout } = useAuth();
   const { data: stats, isLoading: statsLoading } = useOverviewStats();
   const { data: trends, isLoading: trendsLoading } = useDashboardTrends(12);
+  // Indicator 2.2.1 (all time). Failure must not block the rest of the dashboard.
+  const { data: indicators } = useIndicators();
 
   if (statsLoading || trendsLoading) {
     return <DashboardLoadingSkeleton tone="admin" />;
@@ -65,6 +69,19 @@ export default function AdminDashboardPage() {
         <DashboardStatCard title={t('totalServices')} value={stats?.totalServices ?? 0} tone="amber" />
         <DashboardStatCard title={t('totalNeedReports')} value={stats?.totalNeedReports ?? 0} tone="teal" />
         <DashboardStatCard title={t('totalOrganisations')} value={stats?.totalOrganisations ?? 0} tone="rose" />
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-2">
+        <IndicatorCard
+          title={t('deliveredToNgosPct')}
+          value={formatShare(indicators?.assigned.share)}
+          linkLabel={t('viewReport')}
+        />
+        <IndicatorCard
+          title={t('openedByNgosPct')}
+          value={formatShare(indicators?.opened.share)}
+          linkLabel={t('viewReport')}
+        />
       </section>
 
       <section className="grid gap-4 xl:grid-cols-2">
@@ -115,6 +132,19 @@ export default function AdminDashboardPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+function IndicatorCard({ title, value, linkLabel }: { title: string; value: string; linkLabel: string }) {
+  return (
+    <Link
+      href="/admin/reports"
+      className="block rounded-xl border border-[#e8e8e8] bg-white p-5 text-[#111827] shadow-[0_1px_3px_rgba(0,0,0,0.06)] transition hover:border-[#E8922D]"
+    >
+      <p className="text-sm font-medium">{title}</p>
+      <p className="mt-2 text-3xl font-semibold">{value}</p>
+      <p className="mt-1 text-xs font-medium text-[#c35e10]">{linkLabel} →</p>
+    </Link>
   );
 }
 
