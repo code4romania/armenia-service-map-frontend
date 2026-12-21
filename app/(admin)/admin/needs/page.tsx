@@ -84,6 +84,11 @@ export default function AdminNeedsPage() {
       header: t('columns.assignedTo'),
     },
     {
+      id: 'followUps',
+      header: t('columns.followUps'),
+      cell: ({ row }) => <FollowUpCell need={row.original} />,
+    },
+    {
       accessorKey: 'createdAt',
       header: t('columns.submitted'),
       cell: ({ getValue }) => new Date(getValue() as string).toLocaleDateString(),
@@ -164,6 +169,7 @@ export default function AdminNeedsPage() {
                   { label: t('columns.submittedBy'), value: row.fullName },
                   { label: t('columns.region'), value: row.region ? regionName(row.region) : '—' },
                   { label: t('columns.assignedTo'), value: row.assignedOrganisation?.name || '—' },
+                  { label: t('columns.followUps'), value: <FollowUpCell need={row} /> },
                   { label: t('columns.submitted'), value: new Date(row.createdAt).toLocaleDateString() },
                 ],
                 action: <button type="button" onClick={() => router.push(`/admin/needs/${row.id}`)} className="admin-link-button">{tCommon('view')}</button>,
@@ -174,5 +180,28 @@ export default function AdminNeedsPage() {
         )}
       </AdminPanel>
     </div>
+  );
+}
+
+function FollowUpCell({ need }: { need: NeedReport }) {
+  const t = useTranslations('admin.needs.followUps');
+  const reasons = [
+    need.followedUpOutside ? t('outside') : null,
+    need.assignedOrganisationId ? t('assigned') : null,
+  ].filter((reason): reason is string => reason !== null);
+  if (!reasons.length) {
+    return <span className="text-[#9ca3af]" aria-label={t('none')}>—</span>;
+  }
+  const label = reasons.join(' · ');
+  return (
+    <span className="inline-flex items-center gap-1.5" title={label}>
+      <span
+        aria-hidden="true"
+        className="inline-flex h-5 w-5 items-center justify-center rounded border border-[#2f9e8f] bg-[#2f9e8f] text-xs font-bold text-white"
+      >
+        ✓
+      </span>
+      <span className="sr-only">{label}</span>
+    </span>
   );
 }
