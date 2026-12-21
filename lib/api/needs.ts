@@ -60,7 +60,7 @@ export function useAdminNeed(id: string) {
 export function useUpdateNeed() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, ...data }: { id: string; title?: string; status?: NeedStatus; assignedOrganisationId?: string | null; tagIds?: string[] }) =>
+    mutationFn: ({ id, ...data }: { id: string; title?: string; status?: NeedStatus; assignedOrganisationId?: string | null; tagIds?: string[]; followedUpOutside?: boolean }) =>
       apiClient<NeedReport>(`/admin/needs/${id}`, { method: 'PATCH', body: data }),
     onSuccess: (_, v) => {
       qc.invalidateQueries({ queryKey: ['admin', 'needs'] });

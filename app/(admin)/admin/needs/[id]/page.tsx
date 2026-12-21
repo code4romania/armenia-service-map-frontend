@@ -42,6 +42,7 @@ type NeedDraft = {
   status: NeedStatus;
   assignedOrganisationId: string;
   selectedTagIds: string[];
+  followedUpOutside: boolean;
 };
 
 export default function AdminNeedDetailPage() {
@@ -74,12 +75,14 @@ export default function AdminNeedDetailPage() {
     status: need?.status ?? 'NEW',
     assignedOrganisationId: need?.assignedOrganisationId ?? '',
     selectedTagIds: initialSelectedTagIds,
+    followedUpOutside: need?.followedUpOutside ?? false,
   });
 
   const title = draft?.title ?? need?.title ?? '';
   const status = draft?.status ?? need?.status ?? 'NEW';
   const assignedOrganisationId = draft?.assignedOrganisationId ?? need?.assignedOrganisationId ?? '';
   const selectedTagIds = draft?.selectedTagIds ?? initialSelectedTagIds;
+  const followedUpOutside = draft?.followedUpOutside ?? need?.followedUpOutside ?? false;
 
   const hasSidebarChanges = useMemo(() => {
     if (!need) return false;
@@ -88,9 +91,10 @@ export default function AdminNeedDetailPage() {
     return (
       status !== need.status ||
       assignedOrganisationId !== (need.assignedOrganisationId ?? '') ||
+      followedUpOutside !== need.followedUpOutside ||
       JSON.stringify(currentTags) !== JSON.stringify(nextTags)
     );
-  }, [need, initialSelectedTagIds, status, assignedOrganisationId, selectedTagIds]);
+  }, [need, initialSelectedTagIds, status, assignedOrganisationId, followedUpOutside, selectedTagIds]);
 
   if (isLoading) return <DetailPageLoadingSkeleton />;
   if (!need) return <div className="p-8 text-[#6b7280]">{t('notFound')}</div>;
@@ -106,6 +110,7 @@ export default function AdminNeedDetailPage() {
       status,
       assignedOrganisationId: assignedOrganisationId || null,
       tagIds: selectedTagIds,
+      followedUpOutside,
     });
   }
 
@@ -225,6 +230,30 @@ export default function AdminNeedDetailPage() {
           <AdminPanel className="p-6">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[#6b7280]">{tForm('needDetails')}</h2>
             <div className="mt-4 space-y-4 text-sm">
+              <AdminInset className="p-3">
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input
+                    type="checkbox"
+                    checked={followedUpOutside}
+                    onChange={(event) =>
+                      setDraft((prev) => ({
+                        ...(prev ?? getInitialDraft()),
+                        followedUpOutside: event.target.checked,
+                      }))
+                    }
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500"
+                  />
+                  <span>
+                    <span className="block font-medium text-[#111827]">{tForm('followedUpOutside')}</span>
+                    <span className="mt-0.5 block text-xs text-[#6b7280]">
+                      {need.followedUpOutside && need.followedUpOutsideAt && followedUpOutside
+                        ? tForm('followedUpOutsideSince', { date: new Date(need.followedUpOutsideAt).toLocaleString() })
+                        : tForm('followedUpOutsideHint')}
+                    </span>
+                  </span>
+                </label>
+              </AdminInset>
+
               <div>
                 <label className="mb-1 block font-medium text-[#374151]">{tForm('status')}</label>
                 <select

@@ -163,12 +163,17 @@ export default function AdminReportsPage() {
         </AdminPanel>
       ) : (
         <>
-          <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             <KpiCard title={t('requestsReceived')} value={String(data.requests.total)} />
             <KpiCard
               title={t('deliveredToNgos')}
               value={String(data.assigned.count)}
               detail={t('shareOfReceived', { share: formatShare(data.assigned.share) })}
+            />
+            <KpiCard
+              title={t('followedUpOutside')}
+              value={String(data.followedUpOutside.count)}
+              detail={t('shareOfReceived', { share: formatShare(data.followedUpOutside.share) })}
             />
             <KpiCard
               title={t('openedByNgos')}
@@ -196,6 +201,7 @@ export default function AdminReportsPage() {
                       datasets: [
                         { label: t('received'), data: monthly.map((row) => row.total), backgroundColor: '#f3a44f' },
                         { label: t('delivered'), data: monthly.map((row) => row.assigned), backgroundColor: '#2f9e8f' },
+                        { label: t('followedUp'), data: monthly.map((row) => row.followedUpOutside), backgroundColor: '#9aa5b1' },
                         { label: t('opened'), data: monthly.map((row) => row.opened), backgroundColor: '#6b7fd7' },
                       ],
                     }}
@@ -213,6 +219,7 @@ export default function AdminReportsPage() {
                         <th className="px-5 py-3 font-medium">{t('month')}</th>
                         <th className="px-5 py-3 font-medium">{t('received')}</th>
                         <th className="px-5 py-3 font-medium">{t('delivered')}</th>
+                        <th className="px-5 py-3 font-medium">{t('followedUp')}</th>
                         <th className="px-5 py-3 font-medium">{t('opened')}</th>
                         <th className="px-5 py-3 font-medium">{t('deliveredPct')}</th>
                         <th className="px-5 py-3 font-medium">{t('openedPct')}</th>
@@ -224,6 +231,7 @@ export default function AdminReportsPage() {
                           <td className="px-5 py-3">{formatMonth(row.month)}</td>
                           <td className="px-5 py-3">{row.total}</td>
                           <td className="px-5 py-3">{row.assigned}</td>
+                          <td className="px-5 py-3">{row.followedUpOutside}</td>
                           <td className="px-5 py-3">{row.opened}</td>
                           <td className="px-5 py-3">{formatShare(ratio(row.assigned, row.total))}</td>
                           <td className="px-5 py-3">{formatShare(ratio(row.opened, row.assigned))}</td>
