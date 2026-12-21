@@ -20,6 +20,8 @@ function eventTitle(event: NeedReportEvent, t: TimelineT) {
       return t('actionAssigned');
     case 'TITLE_EDITED':
       return t('actionTitleEdited');
+    case 'FOLLOWED_UP_OUTSIDE':
+      return t('actionFollowedUp');
     default:
       return event.eventType;
   }
@@ -77,6 +79,8 @@ function eventSummary(event: NeedReportEvent, t: TimelineT) {
       const tagName = readMetadataString(event, 'tagName');
       return tagName ? t('tagRemoved', { tag: tagName }) : event.content ?? t('tagRemovedGeneric');
     }
+    case 'FOLLOWED_UP_OUTSIDE':
+      return event.metadata?.value === false ? t('followedUpOff') : t('followedUpOn');
     default:
       return event.content;
   }

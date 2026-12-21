@@ -14,11 +14,12 @@ const BASE = {
   requests: {
     total: 120,
     monthly: [
-      { month: '2026-10', total: 0, assigned: 0, opened: 0 },
-      { month: '2026-11', total: 30, assigned: 25, opened: 20 },
+      { month: '2026-10', total: 0, assigned: 0, followedUpOutside: 0, opened: 0 },
+      { month: '2026-11', total: 30, assigned: 25, followedUpOutside: 3, opened: 20 },
     ],
   },
   assigned: { count: 100, share: 0.8333 },
+  followedUpOutside: { count: 17, share: 0.1417 },
   opened: { count: 90, share: 0.9, viewed: 85, withAction: 60, medianHoursToFirstOpen: 5.5 },
   monitoring: {
     uptime: [
@@ -80,6 +81,9 @@ describe('AdminReportsPage', () => {
     expect(screen.getByText('120')).toBeInTheDocument();
     expect(screen.getByText('100')).toBeInTheDocument();
     expect(screen.getByText('admin.reports.shareOfReceived:83.3%')).toBeInTheDocument();
+    expect(screen.getByText('admin.reports.followedUpOutside')).toBeInTheDocument();
+    expect(screen.getByText('17')).toBeInTheDocument();
+    expect(screen.getByText('admin.reports.shareOfReceived:14.2%')).toBeInTheDocument();
     expect(screen.getByText('90')).toBeInTheDocument();
     expect(screen.getByText('admin.reports.shareOfDelivered:90.0%')).toBeInTheDocument();
     expect(screen.getByText('admin.reports.viewedActed:85,60')).toBeInTheDocument();
@@ -94,9 +98,9 @@ describe('AdminReportsPage', () => {
     const rows = screen.getAllByRole('row');
     // header + 2 months
     expect(rows).toHaveLength(3);
-    expect(rows[2]).toHaveTextContent('30252083.3%80.0%');
+    expect(rows[2]).toHaveTextContent('302532083.3%80.0%');
     // zero-division months show a dash
-    expect(rows[1]).toHaveTextContent('000——');
+    expect(rows[1]).toHaveTextContent('0000——');
   });
 
   it('shows "—" for a null median time', () => {
