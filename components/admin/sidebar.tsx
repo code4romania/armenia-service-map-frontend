@@ -268,7 +268,7 @@ export function AdminSidebar({ mode, mobileNavOpen, onCloseMobileNav }: AdminSid
       className={
         mode === 'rail'
           ? 'hidden h-screen w-20 shrink-0 flex-col border-r border-[#e5e5e5] bg-white md:flex xl:hidden'
-          : 'hidden h-screen w-80 shrink-0 flex-col border-r border-[#e5e5e5] bg-white xl:flex'
+          : 'hidden h-screen w-64 shrink-0 flex-col border-r border-[#e5e5e5] bg-white xl:flex'
       }
     >
       <SidebarPanel

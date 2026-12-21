@@ -303,7 +303,10 @@
     "detailTag": "Tag:",
     "unknown": "Unknown",
     "unassigned": "Unassigned",
-    "empty": "No activity yet."
+    "empty": "No activity yet.",
+    "actionFollowedUp": "updated the outside follow-up",
+    "followedUpOn": "Marked as followed up outside the platform",
+    "followedUpOff": "Removed the \"followed up outside the platform\" mark"
   },
   "richTextEditor": {
     "editorAria": "Rich text editor",
@@ -710,7 +713,8 @@
         "region": "Region",
         "status": "Status",
         "assignedTo": "Assigned to",
-        "submitted": "Submitted"
+        "submitted": "Submitted",
+        "followUps": "Follow ups"
       },
       "form": {
         "editTitle": "Edit title",
@@ -736,7 +740,10 @@
         "lastUpdatedMeta": "Last updated: {date}",
         "regionMeta": "Region: {region}",
         "regionNotProvided": "Not provided",
-        "saving": "Saving..."
+        "saving": "Saving...",
+        "followedUpOutside": "Followed up outside the platform",
+        "followedUpOutsideHint": "Tick when the person was contacted by phone, in person or another way outside the platform.",
+        "followedUpOutsideSince": "Marked on {date}"
       },
       "map": {
         "title": "Needs map",
@@ -759,6 +766,13 @@
         "clearFilters": "Clear filters",
         "needSingular": "need report",
         "needPlural": "need reports"
+      },
+      "followUps": {
+        "outsideShort": "Outside platform",
+        "assignedShort": "Assigned",
+        "outside": "Followed up outside the platform",
+        "assigned": "Assigned on the platform",
+        "none": "No follow-up yet"
       }
     },
     "analytics": {
@@ -837,7 +851,9 @@
       "errors": "Errors",
       "serverErrors": "Server errors",
       "frontendErrors": "Frontend errors",
-      "openSentry": "Open Sentry"
+      "openSentry": "Open Sentry",
+      "followedUpOutside": "Followed up outside the platform",
+      "followedUp": "Followed up outside"
     }
   },
   "needs": {

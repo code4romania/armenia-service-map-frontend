@@ -197,6 +197,9 @@ export interface NeedReport {
   regionId: string | null;
   status: NeedStatus;
   assignedOrganisationId: string | null;
+  /** Answered outside the platform (phone, in person, ...). */
+  followedUpOutside: boolean;
+  followedUpOutsideAt: string | null;
   createdAt: string;
   updatedAt: string;
   region: { id: string; name: string } | null;
@@ -210,7 +213,8 @@ export type NeedReportEventType =
   | 'TAG_ADDED'
   | 'TAG_REMOVED'
   | 'ASSIGNED'
-  | 'TITLE_EDITED';
+  | 'TITLE_EDITED'
+  | 'FOLLOWED_UP_OUTSIDE';
 
 export interface NeedReportEvent {
   id: string;
@@ -424,6 +428,7 @@ export interface IndicatorsMonthlyRow {
   month: string;
   total: number;
   assigned: number;
+  followedUpOutside: number;
   opened: number;
 }
 
@@ -445,6 +450,8 @@ export interface IndicatorsResponse {
   requests: { total: number; monthly: IndicatorsMonthlyRow[] };
   /** share = assigned / total (0..1) */
   assigned: { count: number; share: number };
+  /** share = followedUpOutside / total (0..1) */
+  followedUpOutside: { count: number; share: number };
   /** share = opened / assigned (0..1) */
   opened: {
     count: number;

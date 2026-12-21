@@ -303,7 +303,10 @@
     "detailTag": "Պիտակ՝",
     "unknown": "Անհայտ",
     "unassigned": "Չնշանակված",
-    "empty": "Դեռ ակտիվություն չկա:"
+    "empty": "Դեռ ակտիվություն չկա:",
+    "actionFollowedUp": "թարմացրեց հարթակից դուրս կապի նշումը",
+    "followedUpOn": "Նշվել է՝ հետևողական կապ է հաստատվել հարթակից դուրս",
+    "followedUpOff": "Հանվել է «հարթակից դուրս հետևողական կապ» նշումը"
   },
   "richTextEditor": {
     "editorAria": "Տեքստի խմբագրիչ",
@@ -710,7 +713,8 @@
         "region": "Մարզ",
         "status": "Կարգավիճակ",
         "assignedTo": "Նշանակված է",
-        "submitted": "Ներկայացված է"
+        "submitted": "Ներկայացված է",
+        "followUps": "Հետևողական կապ"
       },
       "form": {
         "editTitle": "Խմբագրել վերնագիրը",
@@ -736,7 +740,10 @@
         "lastUpdatedMeta": "Վերջին թարմացում՝ {date}",
         "regionMeta": "Մարզ՝ {region}",
         "regionNotProvided": "Նշված չէ",
-        "saving": "Պահպանվում է..."
+        "saving": "Պահպանվում է...",
+        "followedUpOutside": "Հետևողական կապ է հաստատվել հարթակից դուրս",
+        "followedUpOutsideHint": "Նշեք, եթե անձի հետ կապ է հաստատվել հեռախոսով, անձամբ կամ այլ եղանակով՝ հարթակից դուրս։",
+        "followedUpOutsideSince": "Նշվել է {date}"
       },
       "map": {
         "title": "Կարիքների քարտեզ",
@@ -759,6 +766,13 @@
         "clearFilters": "Մաքրել զտիչները",
         "needSingular": "կարիքի հայտ",
         "needPlural": "կարիքի հայտ"
+      },
+      "followUps": {
+        "outsideShort": "Հարթակից դուրս",
+        "assignedShort": "Նշանակված",
+        "outside": "Հետևողական կապ է հաստատվել հարթակից դուրս",
+        "assigned": "Նշանակված է հարթակում",
+        "none": "Հետևողական կապ դեռ չկա"
       }
     },
     "analytics": {
@@ -837,7 +851,9 @@
       "errors": "Սխալներ",
       "serverErrors": "Սերվերի սխալներ",
       "frontendErrors": "Ֆրոնտէնդի սխալներ",
-      "openSentry": "Բացել Sentry-ն"
+      "openSentry": "Բացել Sentry-ն",
+      "followedUpOutside": "Հետևողական կապ հարթակից դուրս",
+      "followedUp": "Կապ հարթակից դուրս"
     }
   },
   "needs": {

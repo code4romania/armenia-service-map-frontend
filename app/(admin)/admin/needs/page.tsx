@@ -84,6 +84,11 @@ export default function AdminNeedsPage() {
       header: t('columns.assignedTo'),
     },
     {
+      id: 'followUps',
+      header: t('columns.followUps'),
+      cell: ({ row }) => <FollowUpCell need={row.original} />,
+    },
+    {
       accessorKey: 'createdAt',
       header: t('columns.submitted'),
       cell: ({ getValue }) => new Date(getValue() as string).toLocaleDateString(),
@@ -164,6 +169,7 @@ export default function AdminNeedsPage() {
                   { label: t('columns.submittedBy'), value: row.fullName },
                   { label: t('columns.region'), value: row.region ? regionName(row.region) : '—' },
                   { label: t('columns.assignedTo'), value: row.assignedOrganisation?.name || '—' },
+                  { label: t('columns.followUps'), value: <FollowUpCell need={row} /> },
                   { label: t('columns.submitted'), value: new Date(row.createdAt).toLocaleDateString() },
                 ],
                 action: <button type="button" onClick={() => router.push(`/admin/needs/${row.id}`)} className="admin-link-button">{tCommon('view')}</button>,
@@ -174,5 +180,42 @@ export default function AdminNeedsPage() {
         )}
       </AdminPanel>
     </div>
+  );
+}
+
+function FollowUpCell({ need }: { need: NeedReport }) {
+  const t = useTranslations('admin.needs.followUps');
+  const reasons = [
+    need.followedUpOutside ? { short: t('outsideShort'), full: t('outside') } : null,
+    need.assignedOrganisationId ? { short: t('assignedShort'), full: t('assigned') } : null,
+  ].filter((reason): reason is { short: string; full: string } => reason !== null);
+  if (!reasons.length) {
+    return <span className="text-[#9ca3af]" aria-label={t('none')}>—</span>;
+  }
+  return (
+    <ul className="flex flex-col gap-1">
+      {reasons.map((reason) => (
+        <li
+          key={reason.short}
+          className="flex items-start gap-1.5 text-sm text-[#374151]"
+          title={reason.full}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="mt-[3px] h-3.5 w-3.5 shrink-0 text-[#2f9e8f]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 8.5l3.2 3.2L13 4.8" />
+          </svg>
+          <span aria-hidden="true">{reason.short}</span>
+          <span className="sr-only">{reason.full}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
