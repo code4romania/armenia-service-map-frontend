@@ -768,6 +768,8 @@
         "needPlural": "need reports"
       },
       "followUps": {
+        "outsideShort": "Outside platform",
+        "assignedShort": "Assigned",
         "outside": "Followed up outside the platform",
         "assigned": "Assigned on the platform",
         "none": "No follow-up yet"
